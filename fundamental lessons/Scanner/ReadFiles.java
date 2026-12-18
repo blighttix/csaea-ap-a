@@ -105,6 +105,62 @@ public static void printAllLines(String filename) throws IOException {
     */
 
         public static String topStudent(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        String best = "";
+        int max = Integer.MIN_VALUE;    // any real score beats this
+        while (s.hasNext()) {
             
+            String name = s.next();
+            int score = s.nextInt();
+
+            if (score > max) {
+                max = score;
+                best = name;            // update both together
+            }
+
         }
-}
+        s.close();
+        return best;
+    }
+
+    public static void printRecords(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        while (s.hasNext()) {
+            String line = s.nextLine(); // store the whole line as ONE String: "Ada 92"
+            String[] parts = line.split(" "); // split at each space {"Ada", "92"}
+
+            String name = parts[0];
+            int score = Integer.parseInt(parts[1]); //we need to parse it as an integer
+            System.out.println(name + " -> " + (score+3) + " with curve");
+
+        }
+        s.close();
+
+    }
+    
+  /*   c class ReadFiles {
+
+        // sample solution:
+        public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> result = new ArrayList<>();
+        while (s.hasNext()) {
+            String name = s.next;
+            int score = s.nextInt();
+            if (score >= cutoff) {
+                result.add(name);
+            }
+        }
+
+        s.close();
+        System.out.println(result);
+        return result;
+
+
+
+    } */
+
+    
+
+    }
